@@ -37,9 +37,17 @@ All paths in this section are relative to [analysis/revision](../analysis/revisi
 
 ## What the runner verifies
 
-The runner checks the archived input digests, original within-seed endpoints and confidence intervals, selected routing identities, forecast errors, white-root signs, and selected application results. It reconstructs the frequency tables, paired comparisons and H blocks, and regenerates recoloring summaries from the supplied per-arm and pair records. It checks consistency of the regenerated tables with the stored CSVs to floating-point tolerance. It then renders plots and table rows. A successful run cannot establish the validity of the original training runs by itself.
+The runner checks the archived input digests, original within-seed endpoints and confidence intervals, selected routing identities, forecast errors, white-root signs, and selected application results. It reconstructs the frequency tables, paired comparisons and H blocks, and reconstructs the native and recolored arm means from synthetic first and second moments. The paired records supply the 4,032 proposed pair identities. The eligibility criteria are reapplied to the reconstructed covariances and energies. It checks consistency of the regenerated tables with the stored CSVs to floating-point tolerance. It then renders plots and table rows. A successful run cannot establish the validity of the original training runs by itself.
 
 The [evidence map](../analysis/MotionLab_Evidence_Map_v5.csv) retains its V5 name because it records the earlier studies. The revision directory adds the analyses for V6. Seals may refer to archive members that are outside this portable subset. The `halves.npz` arrays under `roots/results/sealed/` were derived for later checks and are separate from the original frozen predictions.
+
+## Synthetic model and moment data
+
+The [numeric checkpoints](../synthetic/checkpoints/) cover the 384 original mixed-mask fits for the primary design only. Each file has 96 fits in seed, target and training exposure order. Model parameters are float32. The two first-eight arrays store retained per-draw scores solely for comparison with generated outputs. The forward pass uses only the weights and seeded noise. All NumPy files can be loaded with `allow_pickle=False`.
+
+In [the moments file](../synthetic/gaussian_moments.npz), each row is keyed by the archive shard label and within-shard evaluation index. The four entries are calibration, white audit, positive and negative perturbations, with counts 4096, 4096, 2048 and 2048. Each contains a 32-position mean and the 528 entries of the lower triangle of the unbiased sample covariance in NumPy row order. These moments preserve every quadratic score after a fixed affine map. They cannot reconstruct the individual synthetic sequences.
+
+For a split of size n with sample mean m and covariance C, the uncentered sample second moment about a fixed vector b is (n−1)C/n + (m−b)(m−b)ᵀ. The native score uses b = 0. The recolored score subtracts the calibration mean and maps the second moment through the calibrated matrix W on both sides. Taking the trace against the valid third-difference quadratic form gives the mean energy. See [moments.py](../synthetic/moments.py).
 
 ## Additional checks requiring the study archives
 

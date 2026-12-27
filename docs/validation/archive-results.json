@@ -1,0 +1,150 @@
+{
+  "analysis/paired/tables/members.csv": {
+    "byte_match": true,
+    "sha256": "558c2e87ecc939f3f7d85f57214f5ead2cdce41f7974bf4c504ff1f7f265130f"
+  },
+  "analysis/paired/tables/mixed_alternative_scales.csv": {
+    "byte_match": true,
+    "sha256": "64b7721eff1b38928c8400b51191445abe358932e455d8c349572daa98b505c8"
+  },
+  "analysis/paired/tables/mixed_arms.csv": {
+    "byte_match": true,
+    "sha256": "eaf96ce57da17360bfba573d8bc406a1b9820247236425f601dacedadede545d"
+  },
+  "analysis/paired/tables/mixed_effects.csv": {
+    "byte_match": true,
+    "sha256": "0e1911316ce235cf57478008b11b345af536f183b85eed4395dde714fc432ab7"
+  },
+  "analysis/paired/tables/mixed_observed_signs.csv": {
+    "byte_match": true,
+    "sha256": "d163f32f169b4af05ebe4cce31981ab6f40d47926939ae3a76827623d8ae530d"
+  },
+  "analysis/paired/tables/mixed_primary.csv": {
+    "byte_match": true,
+    "sha256": "c5544d6f34445b3f15e789379eb96aebef99412eee923ef63700e6e625e4e981"
+  },
+  "analysis/paired/tables/mixed_rows.csv": {
+    "byte_match": true,
+    "sha256": "b7cbb9b47aa7bdcd78c89bc54c1c1b9474214844179e8e35cef751b02abaddad"
+  },
+  "analysis/paired/tables/mixed_seed_cells.csv": {
+    "byte_match": true,
+    "sha256": "7da6346daeac0c0e388dd2a0c1976df8534f6a4e4d8e59a0c2138fd403a7b323"
+  },
+  "analysis/paired/tables/mixed_seed_pooled.csv": {
+    "byte_match": true,
+    "sha256": "fc1635e09732e4f1af0847ea9392da8fd7df8b9eeaaa6bad2b52daaefff018d4"
+  },
+  "analysis/paired/tables/routes_curriculum_difference.csv": {
+    "byte_match": true,
+    "sha256": "831a652f561b8b74b6bec3682617e7528e034f630c56577ef5970690759d8984"
+  },
+  "analysis/paired/tables/routes_donor_offsets.csv": {
+    "byte_match": true,
+    "sha256": "881633738559119b7c8bb9dc9e518db62b070f77b69943052cc7ede07edb729f"
+  },
+  "analysis/paired/tables/routes_effects.csv": {
+    "byte_match": true,
+    "sha256": "453027468f084b0435c23a007e5c8f55cb4bc3ebcc27454b9aa46c4e0dd0e299"
+  },
+  "analysis/paired/tables/routes_rows.csv": {
+    "byte_match": true,
+    "sha256": "0a685c983b955e99b2b23aaf00b68fffe66a8fa660c5570812d0ff84d9b9930c"
+  },
+  "analysis/paired/tables/routes_seed_pooled.csv": {
+    "byte_match": true,
+    "sha256": "999c2c154f68b6365198282fb3d7cb82172f6dd24af61b229b91876b624a8ac7"
+  },
+  "analysis/paired/tables/routes_smooth_donor_seeds.csv": {
+    "byte_match": true,
+    "sha256": "6749926652e80cfac1ffcddec8e46ca45fcae7471b787c41988995c873a9e7d6"
+  },
+  "analysis/paired/tables/routes_smooth_five.csv": {
+    "byte_match": true,
+    "sha256": "6f1f0932699f6d58cfe1e3d37f198b5193df875572a2524b10c9e74cc71c2556"
+  },
+  "analysis/paired/tables/training_slots.csv": {
+    "byte_match": true,
+    "sha256": "2d726286b8953a3b1924c5f6cda89ff9cab23a58c87dba7ea3948312d3fd97ba"
+  },
+  "analysis/revision/results/archive_checks.csv": {
+    "byte_match": true,
+    "sha256": "5c3f12b2935c0f48a8e217a5187c68b1bf99691d9524e3193e5de5884facecc0"
+  },
+  "analysis/revision/results/by_cell.csv": {
+    "byte_match": true,
+    "sha256": "f8313d882644ab0595c9f6bb84c10d04c303a7a700b53679193ab3bed83ff84e"
+  },
+  "analysis/revision/results/crossing_tests.csv": {
+    "byte_match": true,
+    "sha256": "c313251ff1b26bf50b287ed9ffb091a53b53a6dfc61f6d12bd128e034c9a2c19"
+  },
+  "analysis/revision/results/direction_cells.csv": {
+    "byte_match": true,
+    "sha256": "9e5904ab033920e95da34111e2847a0197b1b802b8eeb16f6298d190b4e96529"
+  },
+  "analysis/revision/results/direction_summary.csv": {
+    "byte_match": true,
+    "sha256": "95ca0a3fbb9f796316fb3176de68ab50877365b44ff491e2a63772889e3f6d96"
+  },
+  "analysis/revision/results/directions.csv": {
+    "byte_match": true,
+    "sha256": "1b03d2c682a1c2991c440ae6794974655e5a8b8890747bae708a455b77164132"
+  },
+  "analysis/revision/results/geometry.csv": {
+    "byte_match": true,
+    "sha256": "816b3201263e7b15bc8007ab13fe7ed5815a25cafd79a4a76f70c37122943aeb"
+  },
+  "analysis/revision/results/H_by_block.csv": {
+    "byte_match": true,
+    "sha256": "5f1dcc2ba8fc38590363bda12d81f788f2a90ac9240286cde89c551de919f258"
+  },
+  "analysis/revision/results/no_pilot_crossing.csv": {
+    "byte_match": true,
+    "sha256": "a4e25579b6922f75fec0451ee932058beca981ee74110e4ae9f188b48e05f1a7"
+  },
+  "analysis/revision/results/no_pilot_mae.csv": {
+    "byte_match": true,
+    "sha256": "13955073257c9a24665610d387e150c1b1dde23aa55a73fc55632eb364771c71"
+  },
+  "analysis/revision/results/operator_seed.csv": {
+    "byte_match": true,
+    "sha256": "209169010c326e7ad6aa3d284896fc60e96f0043e292b43022e5c63ad4e673be"
+  },
+  "analysis/revision/results/operators.csv": {
+    "byte_match": true,
+    "sha256": "ab861bd9f03fdca1430f8f558ff3ef149459803fb1efb0e77deb2e58184c280f"
+  },
+  "analysis/revision/recolor/caliper_counts.csv": {
+    "byte_match": true,
+    "sha256": "fa46a43cb365a6dec7b0ea1e109beb8cf12312f06ff7d3b5e1b4c8b51e7f5c33"
+  },
+  "analysis/revision/recolor/caliper_pairs.csv": {
+    "byte_match": true,
+    "sha256": "d07a2533e295b41f2827eebf0bd0ec7bdea8560a51564e42ec36106368a85b64"
+  },
+  "analysis/revision/recolor/mixed_arm_means.csv": {
+    "byte_match": true,
+    "sha256": "061c17782f392ed04bc47091af9eda027861f1b8be5adb15342cb943b1321d5d"
+  },
+  "analysis/revision/recolor/recolor_arms.csv": {
+    "byte_match": true,
+    "sha256": "619cfdb8d5c7beafe81533a1b5d3ef9e5ec308a53d911d65ba1f770a2587915d"
+  },
+  "analysis/revision/recolor/recolor_by_seed.csv": {
+    "byte_match": true,
+    "sha256": "9790a671e3ae15d74c5e1b30e1a5561690d5a8e04444888d4dd9fdbc117b556f"
+  },
+  "analysis/revision/recolor/recolor_summary.csv": {
+    "byte_match": true,
+    "sha256": "8c25c7c059e2fd9ebf538d56d41c752bbc8c5e64b1f4400c0496b53a5dcfd3b7"
+  },
+  "analysis/revision/chronology/directions.csv": {
+    "byte_match": true,
+    "sha256": "21a89a87e56dc6d37bc9cac1702af869dd5985a28851932a9d844cb46de65fba"
+  },
+  "analysis/revision/chronology/timeline.csv": {
+    "byte_match": true,
+    "sha256": "d99d155328edda372e0e172e2f0b69eb76490d69ec605e2b272a976420848c72"
+  }
+}

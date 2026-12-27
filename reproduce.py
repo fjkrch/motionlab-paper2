@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
+import platform
+import importlib.metadata
+from zipfile import ZipFile
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,11 +46,38 @@ def compare(reference, current):
                                   rtol=1e-8, atol=1e-10, obj=reference.name)
 
 
+def compare_assets(folder, source, strict):
+    spec = json.loads((ROOT / "docs/manuscript-v6.json").read_text(encoding="utf8"))
+    def digest(data, name):
+        if name.endswith(".tex"):
+            data = data.replace(b"\r\n", b"\n")
+        return hashlib.sha256(data).hexdigest()
+    if source:
+        with ZipFile(source) as f:
+            actual = {k:digest(f.read(k),k) for k in f.namelist()
+                      if k.startswith(("tables/", "figures/")) and not k.endswith("/")}
+        if actual != spec["assets"]:
+            raise ValueError("The LaTeX archive assets do not match the recorded V6 source.")
+    generated = {p.relative_to(folder).as_posix():digest(p.read_bytes(),p.name)
+                 for p in folder.rglob("*") if p.suffix in (".tex",".pdf")}
+    if generated.keys() != spec["assets"].keys():
+        raise ValueError("Generated set differs from the expected V6 tables and figures")
+    different = [k for k,v in generated.items() if spec["assets"][k] != v]
+    if different and (strict or any(k.endswith(".tex") for k in different)):
+        raise ValueError(f"Manuscript asset mismatch: {different}")
+    if different:
+        print("WARNING: PDF bytes differ. Check fonts, dependencies and plots:", different)
+    print(f"V6 source comparison: {len(generated)-len(different)}/{len(generated)} assets matched.")
+    return dict(source_assets_checked=bool(source), different=different, generated_sha256=generated)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only", action="store_true", help="Only check the file manifest, using the standard library")
     parser.add_argument("--verbose", action="store_true", help="Print underlying script logs")
     parser.add_argument("--out", type=Path, default=ROOT / "build", help="Write figures, tables and CSVs here")
+    parser.add_argument("--paper-source",type=Path,help="Also compare to the original V6 LaTeX ZIP")
+    parser.add_argument("--strict-figures",action="store_true",help="Fail on any figure PDF byte difference")
     args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Assertions are required. Run without -O.")
@@ -54,8 +85,9 @@ def main():
     if args.verify_only:
         return
     out = args.out.resolve()
-    if out == ROOT or out == SOURCE or SOURCE in out.parents:
-        raise ValueError("Choose an output directory outside analysis/ and distinct from the project root.")
+    if out == ROOT or any(path == out or path in out.parents for path in
+                          (SOURCE, ROOT/"synthetic", ROOT/"docs", ROOT/".git")):
+        raise ValueError("Choose an output directory separate from the repository and source folders.")
     out.mkdir(exist_ok=True, parents=True)
     os.environ.update(PYTHONUTF8="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                       MKL_NUM_THREADS="1", MPLBACKEND="Agg")
@@ -76,7 +108,9 @@ def main():
             compare(rev / "reference_results" / f.name, f)
         rec = rev / "recolor"
         fresh = rev / "recomputed"
-        run("recolor.py", rec, "--from-csv", rec, "--out", fresh, verbose=args.verbose)
+        moments = a / "moments"
+        run(ROOT / "synthetic/moments.py", ROOT, "--out", moments, verbose=args.verbose)
+        run("recolor.py", rec, "--from-csv", moments, "--out", fresh, verbose=args.verbose)
         names = {"recolor_summary.csv", "recolor_by_seed.csv", "mixed_arm_means.csv", "caliper_counts.csv"}
         for name in names:
             compare(rec / name, fresh / name)
@@ -87,9 +121,16 @@ def main():
         run("revision_figures.py", rev, "--out", a / "tex", verbose=args.verbose)
         figures = list((a / "tex/figures").glob("*.pdf"))
         tables = list((a / "tex/tables").glob("*.tex"))
-        if len(figures) != 9 or not tables:
+        if len(figures) != 9 or len(tables) != 18:
             raise RuntimeError("Expected nine figures and nonempty LaTeX table set.")
+        report = compare_assets(a/"tex", args.paper_source, args.strict_figures)
+        report.update(python=platform.python_version(), platform=platform.system(),
+                      packages={k:importlib.metadata.version(k) for k in ["numpy","pandas","scipy","matplotlib"]},
+                      matched_result_tables=len(expected)+len(names),
+                      manifest_sha256=hashlib.sha256((ROOT/"SHA256SUMS").read_bytes()).hexdigest())
         shutil.copytree(a / "tex", out, dirs_exist_ok=True)
+        shutil.copytree(moments, out / "moments", dirs_exist_ok=True)
+        (out / "verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")
         shutil.copytree(dest, out / "results", dirs_exist_ok=True)
         shutil.copytree(fresh, out / "recolor", dirs_exist_ok=True)
         print(f"Verified. Wrote {len(figures)} figures and {len(tables)} LaTeX table files in {out}.")

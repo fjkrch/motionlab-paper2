@@ -1,0 +1,33 @@
+{
+  "source": "MotionLab_Neurocomputing_Source_v6.zip",
+  "sha256": "02d0417166c289d21d707f42261ba1bdf86df3613293338ebdc40fe8514a8b8e",
+  "assets": {
+    "figures/attention.pdf": "c46cbc456436e7f3c055737b87d3c7a7e7035eda51711d9e257b497c02877ee6",
+    "figures/bank.pdf": "24f15afca1af7557a82b45c80c8291193d8587b9138a481ef99071bb835f8bc0",
+    "figures/comparisons.pdf": "2f993554d5bfbf9f6c07b461e05c453ada36775d5c1a5bcc1361cd8303402d13",
+    "figures/crossing.pdf": "855d103f0e936b02eae71e833f853f0011ac192c9bd462fbf3dc6ef60bd271ae",
+    "figures/fidelity.pdf": "e16ffa1b9d64621cb3687f4e62f92efc0cd2b8fb3261dffac36bc7f6d50a7e0f",
+    "figures/forecast.pdf": "178a2e2e7a77fe862c98e394bae30d8a9eb75440e26fb51a928ce93a6c2f0064",
+    "figures/linear.pdf": "fefe5e03e77223a801e0d25537c2f06b221d94c35d83966603a55e21a51cff82",
+    "figures/motion.pdf": "ff493ce6bb6d7f04ec5c42ed7875580ed046813b8bf5975dc2d2daf5a4f92999",
+    "figures/probe.pdf": "be3b86bd1c154d80ad2410ba4e61f0126edd6a799d31b709e3ee4d23a2ef014d",
+    "tables/arms.tex": "e31f4607ceb63902f08c7985e00c5b4190ae0dd6dff584cd0b4350a643b13801",
+    "tables/audit.tex": "58e893ab3307fca71c3f6aceecf71f7bbf58715318e9d8e907c46c1d592ca00b",
+    "tables/crop.tex": "2ce76c7d62c8cdfe61097b75e5bdfa0ca0d71918bf2f20e58f3d02d35a0c1e5c",
+    "tables/dest.tex": "709714a1777365018e114d6151b3ee949383d3db8cc66aacb7ecc053fb6aa4a8",
+    "tables/forecast.tex": "96ff575e7c0bbacde68cac10922946e118eb495b440176706be75e48266cd665",
+    "tables/frequency_bank.tex": "18b03caa56b8e7dd509e5da604e0fb19c71cb1844bc99c6ca16808841446fbab",
+    "tables/har.tex": "50ca09d774b2b615bc5103e23c483ef429217ddcffca0c58865277138445c329",
+    "tables/linear.tex": "2121a6d3bba081c25c6d6bd159e40293239bd6785b9557703c25089e464ce764",
+    "tables/noise.tex": "2519bcdfb8f99de52685897538f4bc5dcc21af8fae1762ceab5ad849b2203c79",
+    "tables/operatorj.tex": "8f7b0362122e1b59458e238288aa0919300f5def4cc76ca67c723b141fe28636",
+    "tables/operators.tex": "7bbf33059da52fe9d9320319d579ef80b12af6ba9a2551ae33f43e4d11005606",
+    "tables/primary.tex": "26dc41b17a6d727f6f64dab9d7c6e117d674a721aaf148e4c55dffd6e520c749",
+    "tables/recolor.tex": "839fb321994ba6e88158cda015f919a51b8a4ad9a073013a19e32646784a2a71",
+    "tables/robot.tex": "40479493abde3b7b08730bea09edb3cf16ef08e2d783fc194259759f9602311f",
+    "tables/robust.tex": "51a3430c1df4ecdd8f54f5c9429118916fee7ad386ab3a46fd6d199d370b90f7",
+    "tables/roots.tex": "56bd43fa5453f7fe00d366e31b36e875d333aa167c6b58a88de444f97271c052",
+    "tables/route.tex": "e3b6ef0c55d2caa4725c2ffbbc556712ecabd17b57e649fa2bf14f06a5e8d172",
+    "tables/shuffle.tex": "4f43ec4a9fd498f28182a0744af559344c78dc0a0a356782c9b652461f8ee97c"
+  }
+}
