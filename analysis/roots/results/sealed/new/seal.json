@@ -1,0 +1,21 @@
+{
+  "label": "new",
+  "utc": "2026-12-27T04:45:06.765268+00:00",
+  "slots": 192,
+  "bank": "a58574c151bf12f444c8d19ba8232c2d976b74c295ad2fbf20df788efcc14149",
+  "canonical": "1b33e86f0be13b4bdfb4f1c88479fe3eeb789418f4564848c1a07022388dbf2f",
+  "proof": "c3efd2f31042e6eeb6fb46cb3e06fa00c6268a75f0f05f874f2959b08e50d043",
+  "source_code": {
+    "base.py": "639da4ac80a9f86b5633b7627708594f8960e73ca7bdceb40b4f758296b81f93",
+    "white.py": "60aa5af2722fecd87e67c27d7539e73b13c9ff9c4e5a70f0c2cc88bef45a812b",
+    "combined.py": "193837ccb5bda00c4f5d41bca7e3a8687c1a1eaeecf073c9b569faef83fd33e3",
+    "tools/predict_white.py": "5593a67de18afae8bf3abf7ce943f4c94b5f7686bba4e0051bc659a96d93f3f6",
+    "tools/shift_reference.py": "c1bec12c00c21bba8c892869c4edd38f0fed64af06404b6d03a73c5957f04dfb"
+  },
+  "files": {
+    "forecast.npz": "1d9a36757ebd7a5c799a99dba3c9d8dc363cb3980feb4adf3ecf6038fda74a7e",
+    "ids.csv": "4717c264139d48f505fbb0c6a7bca0efbb5bc26a420d67cf03614bba3d38356c",
+    "source.json": "cf4f8c756a056d9fddb111cdb0cdca92d61ae91447400aba97f926a989130add",
+    "timing.csv": "ffe6d6479698ad34dd51153b3b739dbcdc909581a6b5bd309fcfaae29e7bcfe9"
+  }
+}

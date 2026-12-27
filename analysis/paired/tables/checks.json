@@ -1,0 +1,15 @@
+{
+  "mixed_arm_max_abs": 5.684341886080802e-14,
+  "mixed_stat_max_abs": 2.4868995751603507e-14,
+  "mixed_seeds": 24,
+  "mixed_checkpoints": 384,
+  "mixed_rows": 768,
+  "all_Gaussian_rows": 1344,
+  "route_seeds": 24,
+  "route_checkpoints": 384,
+  "route_stat_max_abs": 1.2789769243681803e-13,
+  "response_max_abs": 2.2737367544323206e-13,
+  "gate_max_abs": 1.226686839883584e-07,
+  "draws_verified": 177408,
+  "draw_max_abs": 1.1368683772161603e-13
+}

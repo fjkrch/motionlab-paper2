@@ -1,0 +1,5 @@
+system,target,control,rms_ratio,mass_ratio,eligible,roughness_match_label
+smol,"[{""layer"": 6, ""heads"": [10], ""span"": ""all""}, {""layer"": 14, ""heads"": [5], ""span"": ""all""}]",P014,1.084027341169965,0.936039560409443,True,P137
+smol,"[{""layer"": 6, ""heads"": [10], ""span"": ""all""}, {""layer"": 14, ""heads"": [5], ""span"": ""all""}]",P137,0.8168555864264012,0.9699010049942705,False,P137
+pi,"[{""layer"": 0, ""heads"": [4, 6], ""span"": ""near""}]",P006,1.054787452220726,1.0264963060598613,True,P012
+pi,"[{""layer"": 0, ""heads"": [4, 6], ""span"": ""near""}]",P011,1.05482085163841,0.8576695855913417,True,P012

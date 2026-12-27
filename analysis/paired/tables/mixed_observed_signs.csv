@@ -1,0 +1,17 @@
+a,method,arch,p,n,neg_to_pos,pos_to_neg,both_negative,both_positive,positive_shift
+-0.8,ddpm,conv,0.2,24,0,0,24,0,0
+-0.8,ddpm,conv,0.8,24,0,0,24,0,0
+-0.8,ddpm,transformer,0.2,24,0,0,24,0,0
+-0.8,ddpm,transformer,0.8,24,0,0,24,0,0
+-0.8,flow,conv,0.2,24,0,0,24,0,0
+-0.8,flow,conv,0.8,24,0,0,24,0,0
+-0.8,flow,transformer,0.2,24,0,0,24,0,0
+-0.8,flow,transformer,0.8,24,0,0,24,0,0
+0.8,ddpm,conv,0.2,24,22,0,2,0,24
+0.8,ddpm,conv,0.8,24,21,0,3,0,24
+0.8,ddpm,transformer,0.2,24,24,0,0,0,24
+0.8,ddpm,transformer,0.8,24,24,0,0,0,24
+0.8,flow,conv,0.2,24,20,0,4,0,24
+0.8,flow,conv,0.8,24,24,0,0,0,24
+0.8,flow,transformer,0.2,24,24,0,0,0,24
+0.8,flow,transformer,0.8,24,24,0,0,0,24

@@ -1,0 +1,3 @@
+width,ok,ok_accuracy,ok_skew_error,ok_excess_error,ok_cov_error
+32,0,0,41,7,0
+64,0,0,42,12,0

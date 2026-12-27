@@ -1,0 +1,7 @@
+sample,proposed,calibration,audit,both
+all,4032,15,12,11
+both_mixed,1152,1,0,0
+different_radii,2304,0,0,0
+same_mixed_fit,384,0,0,0
+same_mixed_fit_smooth,192,0,0,0
+same_mixed_fit_alternating,192,0,0,0

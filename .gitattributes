@@ -1,0 +1,5 @@
+# Keep the exact bytes of archived measurements, scripts, and seals on all platforms.
+* -text
+*.npz binary
+*.png binary
+

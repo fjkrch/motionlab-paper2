@@ -1,0 +1,28 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated results and non-distributed material
+build/
+analysis/tex/
+*.log
+*.zip
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.pdf
+*.pem
+*.key
+raw/
+archives/
+affine_weights_*.npz
+

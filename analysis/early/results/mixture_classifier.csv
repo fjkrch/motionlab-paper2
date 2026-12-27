@@ -1,0 +1,7 @@
+reference,dist,radius,accuracy
+generator,skew,1.0,0.7474238077799479
+generator,skew,8.0,0.6513442993164062
+generator,symmetric,1.0,0.7398300170898438
+generator,symmetric,8.0,0.6454620361328125
+real-real,skew,0.0,0.4954020182291667
+real-real,symmetric,0.0,0.4998779296875

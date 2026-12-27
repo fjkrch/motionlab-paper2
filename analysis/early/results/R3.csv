@@ -1,0 +1,5 @@
+system,arm,improvement
+pi,MLP,31
+pi,Residual,25
+smol,MLP,5
+smol,Residual,32
