@@ -1,43 +1,55 @@
-# MotionLab Paper 2 · Does looking further in time change what a model generates?
+# MotionLab Paper 2 · Which input makes the output rougher?
 
-**[Reviewer guide](docs/REVIEW.md)** · [Read in Thai / ภาษาไทย](README.th.md) · [Run the analysis](#run-the-analysis) · [Verification results](docs/VERIFICATION.md)
+**[Reviewer guide](docs/REVIEW.md)** · [ภาษาไทย](README.th.md) · [Explore or reproduce the results](#run-the-analysis) · [Verification record](docs/VERIFICATION.md)
 
-We gave a trained model two kinds of random input, A and B, and asked which produced a rougher sequence. **Changing how far the model could look in time reversed the answer.** We kept the model weights fixed. The reversal appeared consistently for one carefully studied input pair. It was uncommon across 100 other pairs.
+We gave each model two kinds of random input, A and B. **When the model could see one step in either direction, B produced a rougher line. With eight steps, A did.** We saw this switch in 183 of 192 models trained on smooth sequences.
 
-This repository accompanies the V6 research manuscript *When wider temporal access reverses the response of sequence generators to noise covariance*.
+We then tried **100 other input pairs** on the same models. Only **4 pairs** showed a switch across all eight settings. Which input produces the rougher line depends on how far the model can look and which pair we test.
 
-## See the reversal in four numbers
+## What changed in the model?
 
-Think of a sequence as 32 readings taken over time. The model learns to generate readings from noise. In the **smooth** training data, neighboring readings tend to be similar. A higher roughness score means that the output changes more abruptly.
+Imagine drawing a line through 32 readings taken over time. Each model generates a line like this from random input. A higher **roughness score** means the line changes more abruptly.
 
-| What each model layer can read | A | B | Rougher output |
+The two inputs differ in how values at different times relate to each other. The paper calls this pair **H**. We held each model’s weights fixed and changed only how many nearby readings each layer could use.
+
+| Neighbors on each side | A | B | Rougher |
 |---|---:|---:|---|
-| One step on either side | 2.465 | **2.647** | B |
-| Eight steps on either side | **2.392** | 2.320 | A |
+| 1 | 2.465 | **2.647** | **B** |
+| 8 | **2.392** | 2.320 | **A** |
 
-Both outputs became smoother on average. B changed more, so **the order switched**. These are mean scores across 192 smooth-target fits for the reference input pair, called **H** in the paper. [Inspect the measurements](analysis/paired/tables/mixed_rows.csv).
+**Both scores fell.** B fell further, from 2.647 to 2.320, and ended up below A. This switch in order is what the paper calls a *reversal*. The table shows averages across the 192 models trained on **smooth** sequences, where neighboring readings tend to be similar.
 
-We also trained models on **alternating** sequences, where neighboring readings tend to have opposite signs. For H, B remained rougher at both settings.
+We also trained 192 models on **alternating** sequences, where neighboring readings tend to have opposite signs. For H, B stayed rougher at both window sizes in every one of these models. [Check the scores](analysis/paired/tables/mixed_rows.csv) · [Count individual reversals](analysis/paired/tables/mixed_observed_signs.csv)
 
-## How often does that happen?
+## How often did other input pairs switch?
 
-We tested 100 other ways of making the two inputs vary over time. For each pair we used eight training configurations. On the smooth target, **29 pairs** reversed after averaging the configurations together. **Four pairs** reversed in every configuration. After accounting for the number of statistical tests, none had enough evidence to establish a reversal in all eight.
+We explored H while developing the study. We then checked 100 other pairs, each with eight model settings. Here are three ways to read the **same 100 pairs** on smooth data.
 
-The result shows that a wider window **can** reverse the ordering. It does not establish a general rule that wider models make better or smoother sequences. [See the counts, uncertainty and study design](docs/REVIEW.md#how-often-does-the-order-reverse).
+| What counts as a reversal? | Pairs out of 100 |
+|---|---:|
+| Average the eight settings first, then look for a switch | **29** |
+| Look at each setting separately and see a switch in all eight | **4** |
+| Require statistical support in all eight after adjusting for multiple tests | **0** |
 
-## Review the evidence
+For each of the four observed cases, at least one setting was too uncertain to confirm the full pattern. The reversal is possible, but we cannot assume it holds for most inputs. [See how the tests work](docs/REVIEW.md#how-often-does-the-order-reverse)
+
+## Find the evidence in Paper 2
+
+The [reviewer guide](docs/REVIEW.md) follows manuscript V6, *When wider temporal access reverses the response of sequence generators to noise covariance*.
 
 | To check… | Start here |
 |---|---|
 | Which file supports each claim in the paper? | [V6 figures and tables mapped to evidence](docs/REVIEW.md#where-to-check-each-claim) |
 | Were the inputs selected before seeing the results? | [Selection and pilot timeline](analysis/revision/chronology/Chronology.md) |
-| Why do two covariance baselines appear? | [32.71% and 38.09% explained](analysis/revision/recolor/README.md) |
+| Why are there two starting values for covariance error? | [32.71% and 38.09% explained](analysis/revision/recolor/README.md) |
 | Which experiments have actually been rerun? | [Verification results and limits](docs/VERIFICATION.md) |
 | What do the symbols and CSV columns mean? | [Data dictionary](docs/DATA.md) |
 
 ## Run the analysis
 
-Download the [repository ZIP](https://github.com/fjkrch/motionlab-paper2/archive/refs/heads/main.zip) and extract it, or clone the repository. Open a terminal in the folder containing `reproduce.py`. Use Python 3.12. The main analysis runs on CPU without a GPU, PyTorch or access to private experiment archives.
+1. Download and extract the [repository ZIP](https://github.com/fjkrch/motionlab-paper2/archive/refs/heads/main.zip) or clone this repository.
+2. **To explore the results without coding**, open `docs/reader.html` in a browser. It works offline in English and Thai.
+3. **To recalculate the tables and figures**, use Python 3.12. Open a terminal in the folder containing `reproduce.py` and choose the commands for your system below. The main analysis runs on CPU.
 
 <details>
 <summary><strong>Windows PowerShell</strong></summary>

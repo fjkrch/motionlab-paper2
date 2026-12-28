@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MotionLab Paper 2 · Which input makes the output rougher?</title>
+<style>
+:root{--paper:#fbfaf7;--text:#152e37;--muted:#445f67;--line:#c3d1d1;--blue:#155b89;--rust:#a23f17;--teal:#076055;--wash:#e3f1ec;--track:#e7ebe9}
+@media(prefers-color-scheme:dark){:root{--paper:#111e26;--text:#eef4f5;--muted:#c0d2d6;--line:#465b65;--blue:#92d1f6;--rust:#ffb788;--teal:#8addce;--wash:#173638;--track:#293e47}}
+*{box-sizing:border-box}
+body{margin:0;font:1.095rem/1.55 "Segoe UI",Tahoma,sans-serif;background:var(--paper);color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto;padding:0 clamp(16px,4vw,40px) 46px}
+nav,.control,.buttons,.scores,.report{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:16px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.brand{font-weight:700;letter-spacing:.045em}.brand span{color:var(--teal);margin-left:6px}
+h1,h2{line-height:1.2;letter-spacing:-.02em;text-wrap:balance;margin:22px 0 8px}
+h1{font:700 clamp(1.85rem,4.8vw,2.48rem)/1.15 Georgia,serif}h2{font-size:clamp(1.3rem,3.4vw,1.65rem)}
+p{margin:7px 0 14px;text-wrap:pretty}
+html:lang(th) body{line-height:1.75}html:lang(th) h1,html:lang(th) h2{font-family:Tahoma,sans-serif;line-height:1.42;letter-spacing:0}html:lang(th) h1{font-size:clamp(1.55rem,4.2vw,2.05rem)}
+button,select{font:inherit;padding:7px 13px;border:1px solid var(--muted);border-radius:7px;color:var(--text);background:var(--paper);min-height:44px;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--paper);border-color:var(--text);font-weight:600}
+button:hover,select:hover,summary:hover{outline:1px solid var(--text);outline-offset:1px}
+:focus-visible{outline:3px solid var(--rust)!important;outline-offset:3px!important}
+.buttons{gap:7px}.control{margin:18px 0 4px}.control>span{font-weight:650}#desc,#meaning,#caption,.small{color:var(--muted);font-size:1rem}
+#answer{font-size:1.16em;font-weight:650;line-height:1.45;color:var(--teal)}
+.scores{flex-wrap:nowrap;gap:28px;align-items:start;margin:17px 0 12px}
+.half{flex:1;min-width:0;border-top:2px solid var(--text);padding-top:10px}
+.bar{display:grid;grid-template-columns:16px minmax(0,1fr) 64px;align-items:center;gap:8px;margin:9px 0;font-weight:650}
+.a{color:var(--blue)}.b{color:var(--rust)}.track{height:15px;background:var(--track)}.fill{height:100%;background:currentColor}
+.num{text-align:right}.winner{font-size:1.02rem;font-weight:650}
+.report{background:var(--wash);border-left:4px solid var(--teal);padding:13px 16px;justify-content:flex-start;gap:6px 18px}
+#models{display:block;color:var(--teal);font-weight:700;font-size:1.54rem;white-space:nowrap}
+#finding{flex:1 1 270px}details{margin:7px 0 12px}summary{color:var(--blue);cursor:pointer;font-weight:600;padding:9px 0;min-height:44px}
+details p{margin:6px 0 12px}section+section{border-top:1px solid var(--line);margin-top:16px}
+table{width:100%;border-collapse:collapse;line-height:1.4}caption{text-align:left;font-weight:650;padding-bottom:8px;color:var(--teal)}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0;width:50%}thead th{font-size:.94rem;color:var(--muted);vertical-align:bottom;border-top:2px solid var(--text)}
+tbody th{font-weight:400}td{font-weight:700;font-size:1.23rem;width:25%}
+#takeaway{margin:16px 0 10px}
+label{font-weight:600;display:block;margin:6px 0}select{font-size:1rem;width:100%;max-width:32rem}
+#total{font-weight:700;color:var(--teal);margin-right:8px}#explanation{margin:14px 0}
+.trackrow{display:grid;grid-template-columns:134px 1fr 54px;gap:8px;align-items:center;margin:8px 0;font-size:1rem}
+.dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}
+.dots i{height:14px;background:var(--line);border-radius:2px}.dots i.on{background:var(--teal)}
+#legend{margin-top:12px}footer{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+a{color:var(--blue);text-underline-offset:3px}footer a{display:inline-block;margin-right:15px;padding:8px 0;font-size:1rem}
+@media(max-width:620px){
+ body{font-size:1rem}.scores{flex-direction:column;gap:14px}.half{width:100%}.bar{margin:6px 0}.control{gap:6px}
+ .report{padding:10px 13px;gap:1px 12px}#models{font-size:1.35rem}.buttons{gap:5px}
+ .trackrow{grid-template-columns:1fr 44px;gap:1px;margin:10px 0}.dots{grid-row:2;grid-column:1/-1}
+ nav{padding:10px 0;font-size:.88rem}.brand{letter-spacing:0}button{padding:6px 10px}
+ h1{margin-top:18px}th,td{padding:9px 3px}th:first-child{width:42%}td{width:29%}thead th{font-size:.92rem;vertical-align:middle}thead th:nth-child(2),tbody td:nth-child(2){text-align:center}
+ #answer{font-size:1.1rem}footer a{padding:10px 0}
+}
+@media(max-width:360px){.buttons button{padding-inline:8px}.brand span{margin-left:2px}}
+@media print{button,select,label{display:none}body{font-size:11pt}section,.half,table,footer{break-inside:avoid}nav{padding:5px 0}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="brand">MOTIONLAB / PAPER 2 <span>V6</span></div><button type="button" id="lang">ภาษาไทย</button></nav>
+<h1 id="title"></h1>
+<p id="answer" aria-live="polite"></p>
+<p id="intro"></p>
+<div class="control"><span id="target"></span><div class="buttons" role="group" aria-labelledby="target"><button type="button" id="smooth" aria-pressed="true"></button><button type="button" id="alternate" aria-pressed="false"></button></div></div>
+<p id="desc"></p>
+<section aria-labelledby="question">
+<h2 id="question"></h2>
+<p id="meaning"></p>
+<div class="scores" id="scores"></div>
+<div class="report" aria-live="polite"><span id="models"></span><span id="finding"></span></div>
+<details><summary id="detailTitle"></summary><p id="definition"></p><p id="method"></p></details>
+</section>
+<section aria-labelledby="freq">
+<h2 id="freq"></h2>
+<p id="bankIntro"></p>
+<table>
+<caption id="group"></caption>
+<thead><tr><th scope="col" id="questionCol"></th><th scope="col" id="observed"></th><th scope="col" id="supported"></th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<p id="takeaway"></p>
+<p class="small" id="caption"></p>
+<details id="logic"><summary id="logicTitle"></summary><p id="setting"></p><p id="adjust"></p></details>
+<details id="explore">
+<summary id="exploreTitle"></summary>
+<label for="criterion" id="rule"></label>
+<select id="criterion"></select>
+<p id="explanation" aria-live="polite"><span id="total"></span><span id="criterionText"></span></p>
+<div id="bank"></div>
+<p class="small" id="legend"></p>
+</details>
+</section>
+<footer><strong id="sourceTitle"></strong><div id="links"></div><p class="small" id="foot"></p></footer>
+</main>
+<script>
+const data=[{"scores":[[2.465213785530778,2.646786486521861],[2.3916426465613463,2.3198562796593825]],"rules":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0,0,1,1,1,0,0,0,0,1,0,0,1,1,1,1],[0,0,1,1,1,1,1,0,1,1,0,1,1,1,0,1,1,1,1,0,1,1,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,1,0,1,0,0,0,1,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,0,1,1,0,1,1,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},{"scores":[[38.86472833425475,54.664699977487906],[33.83606507551817,59.42006228805988]],"rules":[[0,1,0,0,1,0,1,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,1,1,1,1,0,1,1,1,0,1,0,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,0,1,1,1,1,0],[0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0],[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}];
+const t={
+en:{
+ lang:"ภาษาไทย",title:"Which input makes the output rougher?",
+ answer:["On smooth training data, B gives the rougher output with a narrow window. With a wider window, A does.","On alternating training data, B gives the rougher output at both window sizes."],
+ intro:"Imagine a line drawn through 32 points in time. Each model generates one line from input A and another from input B. We change only how many neighboring points each layer can use.",
+ target:"Training data",smooth:"Smooth",alternate:"Alternating",
+ desc:["In the training examples, neighboring values tend to be similar.","In the training examples, neighboring values tend to have opposite signs."],
+ question:"One input pair, 192 models",
+ meaning:"Higher scores mean more abrupt changes. Each score is an average across the same 192 models.",
+ radius:["Narrow · 1 step each side","Wide · 8 steps each side"],winner:" is rougher",
+ models:["183 of 192","0 of 192"],
+ finding:["models switched from B to A. Both scores fell on average, but B fell further and ended up below A.","models switched. The gap grew because A got smoother while B got rougher on average."],
+ detailTitle:"How do A and B differ? How is roughness measured?",
+ definition:"A and B differ in how values at different times relate. For example, when one value is above average, the value three steps later tends to be above average in A and below average in B. The paper calls this pair H. We explored it during development.",
+ method:"The input covariances are I + H and I − H. The roughness score Q₃ averages the squares of 29 third differences. Each model used 2,048 paired draws. The bars start at zero and share a scale within each training type.",
+ freq:"How often does the order switch for other inputs?",
+ bankIntro:"We tried 100 other pairs of inputs. We checked each pair in eight model settings, with 24 models per setting. A switch in either direction counts.",
+ group:["Smooth training data · 100 other pairs","Alternating training data · 100 other pairs"],
+ questionCol:"How we count",observed:"Observed",supported:"Passed the test",
+ rows:["After averaging the eight settings","In each of the eight settings"],
+ takeaway:["Four pairs showed a switch in every setting. For each pair, at least one setting had too much uncertainty to confirm the switch.","Four pairs showed a switch in every setting. For each pair, at least one setting had too much uncertainty to confirm the switch."],
+ caption:"Both rows use the same 100 pairs. The last column counts pairs with statistical support after adjusting for multiple tests.",
+ logicTitle:"Why do the counts differ?",
+ setting:"The eight settings combine two model types, two training methods and two schedules for using the wide window. A large change in a few settings can move the average across zero even if other settings do not switch.",
+ adjust:"An observed switch means the mean scores change order. Testing many pairs increases the chance of a false alarm. We used Holm’s method for 200 tests (100 pairs × two training types) separately for each row. Zero means the evidence fell short of that test. It leaves open the possibility of a real effect.",
+ exploreTitle:"Explore the four groups of inputs",
+ rule:"Which pairs should be highlighted?",
+ choices:["Switch in at least one setting","Switch after averaging","Switch in all eight settings","Statistical support in all eight","Statistical support for the average"],
+ explain:["At least one setting showed a switch.","We averaged the settings before comparing A and B.","We saw a switch in every setting separately.","No pair passed the adjusted test for all eight settings.","The switch in the average passed the adjusted test."],
+ legend:"Each mark is one input pair. The highlighted marks meet the selected rule. The group names and order match the data file.",
+ sourceTitle:"Check the evidence on GitHub",links:["Reviewer guide","Scores by model","100 input pairs","Statistical tests","Reproduction checks"],foot:"MotionLab Paper 2 · Manuscript V6. Changing the training data displays a different set of recorded results."
+},
+th:{
+ lang:"English",title:"สัญญาณแบบไหนทำให้กราฟกระตุกกว่า",
+ answer:["เมื่อดูข้อมูลข้างเคียงได้ด้านละ 1 จุด แบบ B ให้กราฟที่กระตุกกว่า พอเพิ่มเป็นด้านละ 8 จุด แบบ A กลับกระตุกกว่า","เมื่อฝึกด้วยข้อมูลแบบสลับบวกกับลบ แบบ B ให้กราฟที่กระตุกกว่าทั้งสองระยะ"],
+ intro:"ลองนึกถึงกราฟเส้นที่ลากผ่าน 32 จุดเรียงตามเวลา เราให้โมเดลสร้างกราฟจากสัญญาณสุ่มสองแบบคือ A และ B แล้วเปลี่ยนเฉพาะจำนวนจุดข้างเคียงที่แต่ละชั้นของโมเดลดูได้",
+ target:"ข้อมูลที่ใช้ฝึก",smooth:"ราบรื่น",alternate:"สลับบวกกับลบ",
+ desc:["ค่าที่อยู่ติดกันในชุดฝึกมักใกล้เคียงกัน","ค่าที่อยู่ติดกันในชุดฝึกมักมีเครื่องหมายตรงข้ามกัน"],
+ question:"สัญญาณ 1 คู่ ทดสอบกับ 192 โมเดล",
+ meaning:"ยิ่งคะแนนสูง กราฟยิ่งกระตุก ตัวเลขแต่ละค่าคือคะแนนเฉลี่ยจากโมเดล 192 ตัวเดิม",
+ radius:["ระยะใกล้ · ดูได้ด้านละ 1 จุด","ระยะไกล · ดูได้ด้านละ 8 จุด"],winner:" กระตุกกว่า",
+ models:["183 จาก 192 โมเดล","0 จาก 192 โมเดล"],
+ finding:["ให้ผลสลับจาก B เป็น A คะแนนเฉลี่ยลดลงทั้งคู่ แต่ B ลดลงมากกว่าจนต่ำกว่า A","ให้ผลสลับกัน โดยเฉลี่ยกราฟของ A เรียบขึ้น ส่วน B กระตุกขึ้น ช่องว่างจึงกว้างขึ้น"],
+ detailTitle:"A กับ B ต่างกันอย่างไร และวัดคะแนนอย่างไร",
+ definition:"สัญญาณ A กับ B ต่างกันที่ความสัมพันธ์ของค่าในแต่ละช่วงเวลา เช่น ถ้าค่าหนึ่งสูงกว่าค่าเฉลี่ย อีก 3 จุดถัดไปมักสูงกว่าค่าเฉลี่ยในแบบ A และต่ำกว่าค่าเฉลี่ยในแบบ B บทความเรียกสัญญาณคู่นี้ว่า H เราเคยทดลองคู่นี้ในช่วงพัฒนางาน",
+ method:"เมทริกซ์ความแปรปรวนร่วมของ A และ B คือ I + H กับ I − H ตามลำดับ คะแนน Q₃ คำนวณจากผลต่างอันดับสาม 29 ค่า โดยยกกำลังสองแต่ละค่าแล้วหาค่าเฉลี่ย ใช้ตัวอย่างสุ่ม 2,048 คู่ต่อโมเดล แถบเริ่มจากศูนย์และใช้มาตราส่วนเดียวกันภายในชุดฝึกเดียวกัน",
+ freq:"ถ้าเปลี่ยนคู่สัญญาณ ยังสลับกันบ่อยไหม",
+ bankIntro:"เราลองสัญญาณอีก 100 คู่ แต่ละคู่ทดสอบกับโมเดลที่ตั้งค่าไว้ 8 แบบ แบบละ 24 ตัว นับทั้งกรณีที่สลับจาก B เป็น A และจาก A เป็น B",
+ group:["ชุดฝึกแบบราบรื่น · สัญญาณอีก 100 คู่","ชุดฝึกแบบสลับบวกกับลบ · สัญญาณอีก 100 คู่"],
+ questionCol:"วิธีนับคู่ที่สลับกัน",observed:"พบจากคะแนน",supported:"ผ่านเกณฑ์สถิติหลังปรับ",
+ rows:["เฉลี่ยทั้ง 8 แบบก่อนแล้วค่อยเทียบ","ดูแยกทีละแบบแล้วพบครบทั้ง 8 แบบ"],
+ takeaway:["เราพบ 4 คู่ที่ลำดับสลับกันครบทั้ง 8 แบบ แต่ในแต่ละคู่ยังมีอย่างน้อยหนึ่งแบบที่หลักฐานไม่ชัดพอจะยืนยันผล","เราพบ 4 คู่ที่ลำดับสลับกันครบทั้ง 8 แบบ แต่ในแต่ละคู่ยังมีอย่างน้อยหนึ่งแบบที่หลักฐานไม่ชัดพอจะยืนยันผล"],
+ caption:"ทั้งสองแถวนับจากสัญญาณ 100 คู่เดิม คอลัมน์สุดท้ายปรับเกณฑ์ตามจำนวนครั้งที่ทดสอบ",
+ logicTitle:"ทำไมตัวเลขถึงต่างกัน",
+ setting:"การตั้งค่า 8 แบบมาจากชนิดโมเดล 2 ชนิด วิธีฝึก 2 วิธี และความถี่ในการใช้ช่วงกว้างตอนฝึก 2 ระดับ ถ้าบางแบบเปลี่ยนไปมากก็อาจทำให้ค่าเฉลี่ยสลับลำดับกันได้ แม้บางแบบจะไม่สลับเลยก็ตาม",
+ adjust:"ยิ่งทดสอบหลายครั้ง โอกาสที่จะพบผลโดยบังเอิญก็ยิ่งสูง เราจึงใช้วิธี Holm ปรับเกณฑ์สำหรับการทดสอบ 200 ครั้ง (100 คู่ × ชุดฝึก 2 แบบ) แยกกันในแต่ละแถว เลข 0 หมายถึงหลักฐานยังไม่พอจะยืนยันผล และยังมีโอกาสที่ผลนั้นเกิดขึ้นจริง",
+ exploreTitle:"ดูผลแยกตามกลุ่มสัญญาณทั้ง 4 กลุ่ม",
+ rule:"เลือกเกณฑ์ที่ต้องการดู",
+ choices:["สลับกันอย่างน้อย 1 แบบ","สลับกันเมื่อเฉลี่ยก่อน","สลับกันครบทั้ง 8 แบบ","ผ่านเกณฑ์สถิติครบ 8 แบบ","ค่าเฉลี่ยผ่านเกณฑ์สถิติ"],
+ explain:["พบการสลับกันอย่างน้อยหนึ่งแบบ","เฉลี่ยคะแนนทั้งแปดแบบก่อนเทียบ A กับ B","ตรวจแยกทีละแบบแล้วพบว่าสลับกันทุกแบบ","ไม่มีคู่ใดผ่านเกณฑ์สถิติครบทั้งแปดแบบ","พบผลเมื่อใช้ค่าเฉลี่ยและผ่านเกณฑ์สถิติหลังปรับ"],
+ legend:"หนึ่งขีดแทนหนึ่งคู่ ขีดที่เน้นสีคือคู่ที่ตรงตามเกณฑ์ ชื่อกลุ่มและลำดับตรงกับไฟล์ข้อมูล",
+ sourceTitle:"ตรวจหลักฐานบน GitHub",links:["คู่มือผู้ประเมิน","คะแนนรายโมเดล","ผล 100 คู่","ผลทดสอบทางสถิติ","วิธีทำซ้ำ"],foot:"MotionLab Paper 2 · บทความ V6 เมื่อเปลี่ยนชุดฝึก หน้านี้จะแสดงผลที่วัดไว้แล้วของชุดนั้น"
+}};
+const $=id=>document.getElementById(id);
+let language=location.hash==='#th'?'th':'en',target=0,criterion=2;
+const paths=['docs/REVIEW.md','analysis/paired/tables/mixed_rows.csv','analysis/revision/results/directions.csv','analysis/revision/results/crossing_tests.csv','docs/VERIFICATION.md'];
+function changeCount(){
+ const v=t[language],series=data[target].rules[criterion];
+ $('total').textContent=series.filter(Boolean).length+' / 100';
+ $('criterionText').textContent=v.explain[criterion];
+ $('bank').innerHTML=['Mixed','Long','Far','Nonstationary'].map((name,i)=>{
+  const g=series.slice(i*25,i*25+25);
+  return '<div class="trackrow"><span>'+name+'</span><div class="dots" aria-hidden="true">'+g.map(ok=>'<i class="'+(ok?'on':'')+'"></i>').join('')+'</div><span class="num">'+g.filter(Boolean).length+'/25</span></div>';
+ }).join('');
+}
+function render(){
+ const v=t[language];document.documentElement.lang=language;
+ document.title='MotionLab Paper 2 · '+v.title;
+ for(const [k,x] of Object.entries(v))if(typeof x==='string' && $(k))$(k).textContent=x;
+ for(const k of ['desc','answer','finding','models','group','takeaway'])$(k).textContent=v[k][target];
+ $('lang').lang=language==='th'?'en':'th';
+ $('smooth').setAttribute('aria-pressed',String(target===0));$('alternate').setAttribute('aria-pressed',String(target===1));
+ $('scores').innerHTML=data[target].scores.map((pair,r)=>'<div class="half"><strong>'+v.radius[r]+'</strong>'+
+ pair.map((n,c)=>'<div class="bar '+(c?'b':'a')+'"><span>'+(c?'B':'A')+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+100*n/(target?60:3)+'%"></div></div><span class="num">'+n.toFixed(3)+'</span></div>').join('')+
+ '<div class="winner">'+(pair[0]>pair[1]?'A':'B')+v.winner+'</div></div>').join('');
+ const count=i=>data[target].rules[i].filter(Boolean).length+(language==='th'?' คู่':'');
+ $('counts').innerHTML=[[1,4],[2,3]].map(([a,b],i)=>'<tr><th scope="row">'+v.rows[i]+'</th><td>'+count(a)+'</td><td>'+count(b)+'</td></tr>').join('');
+ $('criterion').replaceChildren(...v.choices.map((text,i)=>new Option(text,i,false,criterion===i)));
+ $('links').innerHTML=paths.map((p,i)=>'<a href="https://github.com/fjkrch/motionlab-paper2/blob/main/'+p+'">'+v.links[i]+'</a>').join('');
+ changeCount();
+}
+$('lang').onclick=()=>{language=language==='en'?'th':'en';render()};
+$('smooth').onclick=()=>{target=0;render()};
+$('alternate').onclick=()=>{target=1;render()};
+$('criterion').onchange=e=>{criterion=Number(e.target.value);changeCount()};
+render();
+</script>
+</body>
+</html>
